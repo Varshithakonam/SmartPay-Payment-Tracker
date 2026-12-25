@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPay | Pending Dues</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="background-orb orb-one"></div>
+<div class="background-orb orb-two"></div>
+<div class="background-orb orb-three"></div>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SmartPay</h2>
+                <span>Payment workspace</span>
+            </div>
+        </div>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <a href="/" class="side-link">
+            <span>⌂</span> Overview
+        </a>
+
+        <a href="{{ url_for('business_dashboard', business_type=business_type) }}"
+           class="side-link">
+            <span>▦</span> Payments
+        </a>
+
+        <a href="{{ url_for('pending_payments', business_type=business_type) }}"
+           class="side-link active">
+            <span>◷</span> Pending dues
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="profile-box">
+                <div class="profile-avatar">SP</div>
+                <div>
+                    <strong>SmartPay User</strong>
+                    <small>Business account</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Pending dues</span>
+                <h1>Outstanding payments</h1>
+                <p>{{ business.name }} · Keep track of unpaid balances.</p>
+            </div>
+
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                Records updated
+            </div>
+        </div>
+
+
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-tag">PAYMENT FOLLOW-UP</span>
+                <h2>Know what is still outstanding.</h2>
+                <p>Review unpaid balances and identify which customer or student needs a payment follow-up.</p>
+            </div>
+
+            <div class="banner-decoration">₹</div>
+        </section>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Pending accounts</span>
+                    <div class="stat-icon">◷</div>
+                </div>
+
+                <h2>{{ pending_records|length }}</h2>
+                <p>Records with outstanding balances</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total outstanding</span>
+                    <div class="stat-icon">₹</div>
+                </div>
+
+                <h2>₹{{ "%.2f"|format(pending_records|sum(attribute='pending_amount')) }}</h2>
+                <p>Amount yet to be collected</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Business workspace</span>
+                    <div class="stat-icon">▦</div>
+                </div>
+
+                <h2 style="font-size:19px;">{{ business.name }}</h2>
+                <p>Current business records</p>
+            </div>
+
+        </section>
+
+
+        <section class="panel records-panel">
+
+            <div class="records-heading">
+                <div>
+                    <span class="eyebrow">FOLLOW-UP CENTRE</span>
+                    <h2>Pending payment records</h2>
+                    <p>All transactions with an outstanding balance.</p>
+                </div>
+
+                <a href="{{ url_for('business_dashboard', business_type=business_type) }}"
+                   class="quick-button">
+                    Back to payments <span>→</span>
+                </a>
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Customer / Student</th>
+                            <th>Total amount</th>
+                            <th>Paid amount</th>
+                            <th>Outstanding</th>
+                            <th>Last recorded date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for item in pending_records %}
+
+                        <tr>
+
+                            <td class="customer-cell">
+                                <div class="customer-avatar">
+                                    {{ item.customer_name[0]|upper }}
+                                </div>
+                                {{ item.customer_name }}
+                            </td>
+
+                            <td>₹{{ "%.2f"|format(item.amount) }}</td>
+
+                            <td class="paid-text">
+                                ₹{{ "%.2f"|format(item.paid_amount) }}
+                            </td>
+
+                            <td class="pending-text">
+                                ₹{{ "%.2f"|format(item.pending_amount) }}
+                            </td>
+
+                            <td>{{ item.transaction_date }}</td>
+
+                            <td>
+                                <span class="method-badge">Payment due</span>
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <div style="font-size:35px;margin-bottom:12px;">✓</div>
+                                <strong>All clear!</strong>
+                                <p style="margin-top:7px;">
+                                    There are no pending payments in this workspace.
+                                </p>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <span>SmartPay © 2026</span>
+            <span>Simple records. Smarter payments.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

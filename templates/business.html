@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ business.name }} | SmartPay</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background-orb orb-one"></div>
+<div class="background-orb orb-two"></div>
+<div class="background-orb orb-three"></div>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SmartPay</h2>
+                <span>Payment workspace</span>
+            </div>
+        </div>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <a href="/" class="side-link">
+            <span>⌂</span> Overview
+        </a>
+
+        <a href="{{ url_for('business_dashboard', business_type=business_type) }}"
+           class="side-link active">
+            <span>▦</span> Payments
+        </a>
+
+        <a href="{{ url_for('pending_payments', business_type=business_type) }}"
+           class="side-link">
+            <span>◷</span> Pending dues
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="profile-box">
+                <div class="profile-avatar">SP</div>
+                <div>
+                    <strong>SmartPay User</strong>
+                    <small>Business account</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Payments</span>
+                <h1>{{ business.name }}</h1>
+                <p>{{ business.description }}</p>
+            </div>
+
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                Dashboard active
+            </div>
+        </div>
+
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-tag">YOUR BUSINESS OVERVIEW</span>
+                <h2>Stay on top of every payment.</h2>
+                <p>Track collections, manage outstanding balances and keep your records organised.</p>
+            </div>
+
+            <div class="banner-decoration">₹</div>
+        </section>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card received-card">
+                <div class="stat-top">
+                    <span>Total received</span>
+                    <div class="stat-icon">↗</div>
+                </div>
+
+                <h2>₹{{ "%.2f"|format(totals.received) }}</h2>
+                <p>Payments collected</p>
+            </div>
+
+
+            <div class="stat-card pending-card">
+                <div class="stat-top">
+                    <span>Pending payments</span>
+                    <div class="stat-icon">◷</div>
+                </div>
+
+                <h2>₹{{ "%.2f"|format(totals.pending) }}</h2>
+                <p>Outstanding balance</p>
+            </div>
+
+
+            <div class="stat-card transaction-card">
+                <div class="stat-top">
+                    <span>Total transactions</span>
+                    <div class="stat-icon">▤</div>
+                </div>
+
+                <h2>{{ totals.count }}</h2>
+                <p>Recorded transactions</p>
+            </div>
+
+        </section>
+
+
+        <section class="content-grid">
+
+            <div class="panel payment-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">NEW ENTRY</span>
+                        <h2>Add a payment</h2>
+                        <p>Enter the details to create a payment record.</p>
+                    </div>
+
+                    <div class="heading-icon">＋</div>
+                </div>
+
+
+                <form action="{{ url_for('add_payment', business_type=business_type) }}"
+                      method="POST"
+                      class="payment-form">
+
+                    <div class="form-group">
+                        <label>Customer / Student Name</label>
+                        <input type="text"
+                               name="customer_name"
+                               placeholder="Enter full name"
+                               required>
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Total Amount (₹)</label>
+                            <input type="number"
+                                   name="amount"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="0.00"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Amount Paid (₹)</label>
+                            <input type="number"
+                                   name="paid_amount"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00"
+                                   required>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Payment Method</label>
+
+                            <select name="payment_method" required>
+                                <option value="">Choose method</option>
+                                <option value="Cash">Cash</option>
+                                <option value="UPI">UPI</option>
+                                <option value="Online">Online</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Transaction Date</label>
+                            <input type="date"
+                                   name="transaction_date"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Save payment <span>→</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel quick-panel">
+
+                <span class="eyebrow">QUICK ACCESS</span>
+                <h2>Manage your records</h2>
+                <p>Find outstanding balances and keep track of payments.</p>
+
+                <div class="quick-item">
+                    <div class="quick-icon purple-icon">◷</div>
+                    <div>
+                        <strong>Pending payments</strong>
+                        <small>View customers with outstanding balances</small>
+                    </div>
+                </div>
+
+                <a class="quick-button"
+                   href="{{ url_for('pending_payments', business_type=business_type) }}">
+                    View pending dues <span>→</span>
+                </a>
+
+                <div class="quick-note">
+                    <span>✦</span>
+                    <p>Keep your payment records updated to make daily tracking easier.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel records-panel">
+
+            <div class="records-heading">
+
+                <div>
+                    <span class="eyebrow">TRANSACTION HISTORY</span>
+                    <h2>Payment records</h2>
+                    <p>Search and manage your recorded payments.</p>
+                </div>
+
+                <form method="GET"
+                      action="{{ url_for('business_dashboard', business_type=business_type) }}"
+                      class="search-form">
+
+                    <input type="text"
+                           name="search"
+                           placeholder="Search by name..."
+                           value="{{ search }}">
+
+                    <button type="submit">Search</button>
+
+                    <a href="{{ url_for('business_dashboard', business_type=business_type) }}"
+                       class="clear-button">Clear</a>
+
+                </form>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Customer / Student</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Pending</th>
+                            <th>Method</th>
+                            <th>Date</th>
+                            <th>Update</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for item in transactions %}
+
+                        <tr>
+                            <td class="customer-cell">
+                                <div class="customer-avatar">
+                                    {{ item.customer_name[0]|upper }}
+                                </div>
+                                {{ item.customer_name }}
+                            </td>
+
+                            <td>₹{{ "%.2f"|format(item.amount) }}</td>
+
+                            <td class="paid-text">
+                                ₹{{ "%.2f"|format(item.paid_amount) }}
+                            </td>
+
+                            <td class="pending-text">
+                                ₹{{ "%.2f"|format(item.amount - item.paid_amount) }}
+                            </td>
+
+                            <td>
+                                <span class="method-badge">
+                                    {{ item.payment_method }}
+                                </span>
+                            </td>
+
+                            <td>{{ item.transaction_date }}</td>
+
+                            <td>
+                                {% if item.amount > item.paid_amount %}
+
+                                <details class="update-details">
+                                    <summary>Update</summary>
+
+                                    <form action="{{ url_for('record_payment', business_type=business_type, transaction_id=item.id) }}"
+                                          method="POST"
+                                          class="update-form">
+
+                                        <input type="number"
+                                               name="additional_payment"
+                                               min="0.01"
+                                               max="{{ item.amount - item.paid_amount }}"
+                                               step="0.01"
+                                               placeholder="Amount"
+                                               required>
+
+                                        <select name="payment_method" required>
+                                            <option value="Cash">Cash</option>
+                                            <option value="UPI">UPI</option>
+                                            <option value="Online">Online</option>
+                                        </select>
+
+                                        <input type="date"
+                                               name="payment_date"
+                                               required>
+
+                                        <button type="submit">Save update</button>
+
+                                    </form>
+                                </details>
+
+                                {% else %}
+
+                                <span class="paid-badge">✓ Paid</span>
+
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                No payment records found.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <span>SmartPay © 2026</span>
+            <span>Simple records. Smarter payments.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

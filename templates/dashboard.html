@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPay | Overview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="background-orb orb-one"></div>
+<div class="background-orb orb-two"></div>
+<div class="background-orb orb-three"></div>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SmartPay</h2>
+                <span>Payment workspace</span>
+            </div>
+        </div>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <a href="/" class="side-link active">
+            <span>⌂</span> Overview
+        </a>
+
+        <a href="/business/dry-fruits" class="side-link">
+            <span>▦</span> Dry Fruit Shop
+        </a>
+
+        <a href="/business/garments" class="side-link">
+            <span>▦</span> Garments
+        </a>
+
+        <a href="/business/school" class="side-link">
+            <span>▦</span> School
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="profile-box">
+                <div class="profile-avatar">SP</div>
+                <div>
+                    <strong>SmartPay User</strong>
+                    <small>Business account</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Overview</span>
+                <h1>Welcome to SmartPay ✨</h1>
+                <p>Your business payments, organised in one place.</p>
+            </div>
+
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                Workspace active
+            </div>
+        </div>
+
+
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-tag">SMARTER PAYMENT MANAGEMENT</span>
+                <h2>Every payment. One clear picture.</h2>
+                <p>
+                    Manage customer payments, monitor outstanding dues
+                    and keep your business records organised.
+                </p>
+            </div>
+
+            <div class="banner-decoration">₹</div>
+        </section>
+
+
+        <div class="section-heading" style="margin-bottom:20px;">
+            <div>
+                <span class="eyebrow">YOUR WORKSPACE</span>
+                <h2>Choose your business</h2>
+                <p>Open a workspace to manage its payment records.</p>
+            </div>
+        </div>
+
+
+        <section class="stats-grid">
+
+            <a href="/business/dry-fruits" style="text-decoration:none;">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>BUSINESS 01</span>
+                        <div class="stat-icon">🥜</div>
+                    </div>
+
+                    <h2 style="font-size:20px;">Dry Fruit Shop</h2>
+                    <p>Track daily sales, customer credit and collections.</p>
+
+                    <div class="quick-button" style="margin-top:22px;">
+                        Open workspace <span>→</span>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="/business/garments" style="text-decoration:none;">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>BUSINESS 02</span>
+                        <div class="stat-icon">👗</div>
+                    </div>
+
+                    <h2 style="font-size:20px;">Garments Business</h2>
+                    <p>Manage customer balances and business transactions.</p>
+
+                    <div class="quick-button" style="margin-top:22px;">
+                        Open workspace <span>→</span>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="/business/school" style="text-decoration:none;">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>BUSINESS 03</span>
+                        <div class="stat-icon">🎓</div>
+                    </div>
+
+                    <h2 style="font-size:20px;">School</h2>
+                    <p>Track student fees and outstanding fee payments.</p>
+
+                    <div class="quick-button" style="margin-top:22px;">
+                        Open workspace <span>→</span>
+                    </div>
+                </div>
+            </a>
+
+        </section>
+
+
+        <section class="panel" style="margin-top:25px;">
+
+            <span class="eyebrow">BUILT FOR EVERYDAY BUSINESS</span>
+            <h2 style="font-size:20px;margin-top:10px;">
+                Everything you need to stay organised.
+            </h2>
+
+            <div class="stats-grid" style="margin-top:22px;margin-bottom:0;">
+
+                <div>
+                    <div class="stat-icon" style="background:#e2f8ed;color:#23a875;">✓</div>
+                    <h3 style="margin-top:12px;font-size:13px;">Record payments</h3>
+                    <p style="font-size:11px;color:#9291a7;margin-top:6px;">
+                        Save customer and student payment details.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="stat-icon" style="background:#fff0df;color:#e69a36;">◷</div>
+                    <h3 style="margin-top:12px;font-size:13px;">Track pending dues</h3>
+                    <p style="font-size:11px;color:#9291a7;margin-top:6px;">
+                        Identify outstanding balances quickly.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="stat-icon" style="background:#eeeaff;color:#7664e8;">↗</div>
+                    <h3 style="margin-top:12px;font-size:13px;">Update collections</h3>
+                    <p style="font-size:11px;color:#9291a7;margin-top:6px;">
+                        Update records when customers make payments.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <span>SmartPay © 2026</span>
+            <span>Simple records. Smarter payments.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
